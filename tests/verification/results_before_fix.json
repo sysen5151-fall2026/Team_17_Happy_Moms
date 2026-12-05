@@ -1,0 +1,81 @@
+{
+  "T1": {
+    "N": 30,
+    "reachedConfirmation": 30,
+    "entriesMatched": 30,
+    "exactlyOneRecordsCall": 30,
+    "scriptErrors": 0,
+    "systemTimeMs": {
+      "median": 593.6222049999997,
+      "p95": 615.367233,
+      "max": 684.283756
+    },
+    "mismatches": []
+  },
+  "D1": {
+    "lastVisit": "2026-11-14",
+    "rangeStart": "2026-11-14",
+    "intervalStartsAtLastVisit": true,
+    "sheetRendered": true,
+    "averagesShown": true,
+    "dayCountShown": true,
+    "expectedLoggedDays": 20,
+    "labelled": true,
+    "controls": true,
+    "generatedBy": "Happy Moms System (fallback composer)",
+    "aiServiceCalls": 3,
+    "scriptErrors": 0
+  },
+  "E1": {
+    "zeroDaysLogged": true,
+    "whatChangedPresent": true,
+    "preVisitContentPresent": true,
+    "pass": false
+  },
+  "A1": {
+    "N": 500,
+    "valueDisagreements": 0,
+    "valueCI95": [
+      0,
+      0.007350610051907791
+    ],
+    "outOfIntervalSummaries": 113,
+    "outOfIntervalCI95": [
+      0.19005226593978236,
+      0.2652233588945422
+    ],
+    "failingEitherCheck": 113,
+    "failingCI95": [
+      0.19005226593978236,
+      0.2652233588945422
+    ],
+    "leakTypes": {
+      "weekly-delta": 57,
+      "symptom-14d": 28,
+      "7d-average": 57,
+      "streak": 84,
+      "urgent-before-visit": 57
+    },
+    "byDaysSinceVisit": {
+      "3-7": {
+        "n": 85,
+        "withLeak": 84
+      },
+      "8-14": {
+        "n": 54,
+        "withLeak": 1
+      },
+      "15-30": {
+        "n": 191,
+        "withLeak": 28
+      },
+      "31-60": {
+        "n": 170,
+        "withLeak": 0
+      }
+    },
+    "leakLastVisitDaysMax": 18,
+    "valueFailTypes": {}
+  },
+  "ranAt": "2026-12-05T21:43:11.311Z"
+}

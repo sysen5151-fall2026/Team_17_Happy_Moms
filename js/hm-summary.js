@@ -104,6 +104,25 @@ window.HM = window.HM || {};
       ", " + m.count + " day" + (m.count === 1 ? "" : "s") + " logged)";
   }
 
+  /* "What changed" lines for the summary interval only (NC-1).
+     The shared observations use fixed windows ending today (7, 14 and 30
+     days), so they are computed from a copy of the state that holds only the
+     check-ins dated inside the interval. Lines whose wording names a window
+     longer than the interval are dropped rather than restated. */
+  function intervalObservations(state, range) {
+    var scoped = {};
+    Object.keys(state.checkins || {}).forEach(function (key) {
+      if (key >= range.start && key <= range.end) scoped[key] = state.checkins[key];
+    });
+    var view = Object.assign({}, state, { checkins: scoped });
+    return HM.insights.observations(view).filter(function (o) {
+      if (o.kind === "info") return false;
+      if (range.days < 14 && /last 14 days|over the last 7 days/.test(o.text)) return false;
+      if (range.days < 7 && /this week|Movement averaged/.test(o.text)) return false;
+      return true;
+    });
+  }
+
   function renderSheet(state, range, data) {
     var host = document.getElementById("sheet");
     var g = HM.gestation.of(state.profile);
@@ -142,7 +161,7 @@ window.HM = window.HM || {};
     );
 
     /* Observations */
-    var obs = HM.insights.observations(state).filter(function (o) { return o.kind !== "info"; });
+    var obs = intervalObservations(state, range);
     if (obs.length) {
       sections.push(
         '<div class="sheet-section">' +
@@ -249,7 +268,7 @@ window.HM = window.HM || {};
     if (!any) lines.push("  - No numeric entries in this range.");
     lines.push("");
 
-    var obs = HM.insights.observations(state).filter(function (o) { return o.kind !== "info"; });
+    var obs = intervalObservations(state, range);
     if (obs.length) {
       lines.push("WHAT CHANGED");
       obs.forEach(function (o) { lines.push("  - " + o.text); });
